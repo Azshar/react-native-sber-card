@@ -1,7 +1,7 @@
 buildscript {
   ext.SberCard = [
     kotlinVersion: "2.0.21",
-    minSdkVersion: 24,
+    minSdkVersion: 26,
     compileSdkVersion: 36,
     targetSdkVersion: 36
   ]
@@ -17,6 +17,9 @@ buildscript {
   repositories {
     google()
     mavenCentral()
+    flatDir {
+        dirs 'libs'
+    }
   }
 
   dependencies {
@@ -64,4 +67,5 @@ android {
 
 dependencies {
   implementation "com.facebook.react:react-android"
+  implementation fileTree(include: ['*.jar', '*.aar'], dir: 'libs')
 }
